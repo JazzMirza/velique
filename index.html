@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velique – Coming Soon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- GOLD/DARK COLOR PALETTE --- */
+        :root {
+            --color-accent: #FDE047; /* Bright Gold */
+            --color-text-dark: #1A1A1A; /* Deep Charcoal */
+            --color-success: #69F0AE; /* Brighter Green for success */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            background: 
+                /* Deep dark overlay */
+                linear-gradient(to bottom right, rgba(0,0,0,0.8), rgba(0,0,0,0.9)),
+                url('https://images.unsplash.com/photo-1598970434795-0c54fe7c0642?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: background-position 0.5s ease;
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* Background watermark text */
+        .bg-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 10rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.05);
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            user-select: none;
+            z-index: 0;
+            animation: fadeInSlow 3s ease-in;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: 5px;
+            font-weight: 700; /* Bolder logo */
+            text-transform: uppercase;
+            z-index: 1;
+            animation: slideDown 1.2s ease-out;
+            /* Highlighted gold color for brand name */
+            color: var(--color-accent);
+            text-shadow: 0 0 15px rgba(253, 224, 71, 0.6); 
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-top: 10px;
+            color: white; /* Subtitle is white for better contrast */
+            animation: fadeIn 2s ease-in;
+            z-index: 1;
+        }
+
+        p {
+            max-width: 520px;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 25px auto;
+            animation: fadeIn 2.5s ease-in;
+            z-index: 1;
+        }
+
+        /* Countdown Styles */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Increased gap */
+            margin: 40px 0;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .countdown-unit {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px); /* Stronger blur effect */
+            padding: 18px 25px; /* Bigger padding */
+            border-radius: 10px;
+            min-width: 80px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(253, 224, 71, 0.2);
+        }
+
+        .countdown-unit:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .number {
+            font-size: 3rem; /* Larger numbers */
+            font-weight: 700;
+            line-height: 1;
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .label {
+            font-size: 0.8rem; /* Slightly larger label */
+            text-transform: uppercase;
+            margin-top: 5px;
+            color: var(--color-accent); /* Gold label color */
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Form and Feedback Styles */
+        form {
+            margin-top: 15px;
+            animation: fadeInUp 3s ease-out;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        input[type="email"] {
+            padding: 12px 18px;
+            width: 300px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background-color: rgba(0, 0, 0, 0.3); /* Darker input background */
+            border-radius: 30px;
+            outline: none;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        input[type="email"]:focus {
+            background-color: rgba(0, 0, 0, 0.5);
+            border-color: var(--color-accent); /* Gold border on focus */
+            box-shadow: 0 0 8px var(--color-accent);
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            /* Solid gold background */
+            background: var(--color-accent);
+            color: var(--color-text-dark); /* Dark text on gold */
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Prominent shadow with a gold glow */
+            box-shadow: 0 0 15px rgba(253, 224, 71, 0.5), 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #FFD700; /* Slightly richer gold on hover */
+        }
+        
+        #message-area {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 400;
+            min-height: 25px;
+            z-index: 1;
+        }
+
+        .success { color: var(--color-success); }
+        .error { color: #F44336; }
+
+
+        footer {
+            position: absolute;
+            bottom: 25px;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            animation: fadeIn 3.5s ease-in;
+            z-index: 1;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInSlow {
+            from { opacity: 0; transform: translate(-50%, -48%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media(max-width: 600px) {
+            .bg-text {
+                font-size: 4rem;
+                letter-spacing: 5px;
+            }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.1rem; }
+            p { max-width: 90%; }
+            input[type="email"] { width: 90%; }
+            button { width: 90%; margin-left: 0; }
+            .countdown-unit { padding: 10px 15px; min-width: 60px; }
+            .number { font-size: 2rem; }
+            .countdown-container { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-text">VELIQUE</div>
+
+    <h1 id="mainTitle">VELIQUE</h1>
+    <h2 id="subTitle">Elegance in Motion</h2>
+    
+    <p id="tagline">A new era of comfort, confidence, and style — designed to move with you.<br>
+    **Launch in:**</p>
+
+    <!-- Countdown Timer Section -->
+    <div id="countdown" class="countdown-container">
+        <!-- Countdown units will be injected here by JavaScript -->
+    </div>
+    
+    <p style="margin-top: 0;">Be the first to know when we launch and get an exclusive discount.</p>
+    
+    <!-- Email Subscription Form -->
+    <form id="subscribe-form">
+        <input type="email" id="email-input" placeholder="Enter your email" required>
+        <button type="submit">Notify Me</button>
+    </form>
+    
+    <!-- Message Feedback Area -->
+    <div id="message-area" class="success"></div>
+    
+    <footer>© 2025 VELIQUE INC. | Designed with passion in Ontario, Canada</footer>
+
+    <script>
+        // --- 1. COUNTDOWN LOGIC ---
+        // Set the launch date (e.g., 60 days from now for a realistic "coming soon")
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 60); // Set launch 60 days from today
+        const launchTime = launchDate.getTime();
+        
+        const countdownElement = document.getElementById('countdown');
+        const form = document.getElementById('subscribe-form');
+        const messageArea = document.getElementById('message-area');
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = launchTime - now;
+
+            if (distance < 0) {
+                // If the countdown is finished
+                clearInterval(interval);
+                countdownElement.innerHTML = '<p class="number" style="font-size: 1.5rem; color: var(--color-accent);">WE ARE LIVE!</p>';
+                document.getElementById('tagline').innerHTML = 'The wait is over! **Shop Now.**';
+                return;
+            }
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Construct the HTML for the countdown display
+            countdownElement.innerHTML = `
+                <div class="countdown-unit">
+                    <div class="number">${String(days).padStart(2, '0')}</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="number">${String(hours).padStart(2, '0')}</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="number">${String(minutes).padStart(2, '0')}</div>
+                    <div class="label">Mins</div>
+                </div>
+                <div class="countdown-unit">
+                    <div class="number">${String(seconds).padStart(2, '0')}</div>
+                    <div class="label">Secs</div>
+                </div>
+            `;
+        }
+
+        // Run the countdown immediately and then every second
+        updateCountdown();
+        const interval = setInterval(updateCountdown, 1000);
+
+
+        // --- 2. FORM SUBMISSION LOGIC ---
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('email-input');
+            const email = emailInput.value;
+
+            // Simple client-side email validation
+            if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                messageArea.classList.remove('error');
+                messageArea.classList.add('success');
+                messageArea.textContent = `Thank you! ${email} has been added to our VIP launch list. Get ready for exclusive style!`;
+                emailInput.value = ''; // Clear the input
+            } else {
+                messageArea.classList.remove('success');
+                messageArea.classList.add('error');
+                messageArea.textContent = 'Please enter a valid email address.';
+            }
+            
+            // Clear message after 5 seconds
+            setTimeout(() => {
+                messageArea.textContent = '';
+            }, 5000);
+        });
+
+
+        // --- 3. PARALLAX EFFECT ---
+        document.addEventListener("mousemove", (e) => {
+            const x = (e.clientX / window.innerWidth) * 20;
+            const y = (e.clientY / window.innerHeight) * 20;
+            document.body.style.backgroundPosition = `${50 - x / 2}% ${50 - y / 2}%`;
+        });
+
+        // --- 4. RESPONSIVE BG TEXT ---
+        function resizeBgText() {
+            const bgText = document.querySelector(".bg-text");
+            if (window.innerWidth < 600) {
+                bgText.style.fontSize = "4rem";
+            } else if (window.innerWidth < 1000) {
+                bgText.style.fontSize = "7rem";
+            } else {
+                bgText.style.fontSize = "10rem";
+            }
+        }
+        window.addEventListener("resize", resizeBgText);
+        resizeBgText();
+
+        // --- 5. ANIMATED SUBTITLE CYCLING ---
+        const subtitles = [
+            "Elegance in Motion",
+            "Designed to Move with You",
+            "Confidence. Comfort. Velique."
+        ];
+        let index = 0;
+        const subTitle = document.getElementById("subTitle");
+
+        setInterval(() => {
+            index = (index + 1) % subtitles.length;
+            subTitle.style.opacity = 0;
+            setTimeout(() => {
+                subTitle.textContent = subtitles[index];
+                subTitle.style.opacity = 1;
+            }, 500);
+        }, 4000);
+
+    </script>
+</body>
+</html>
